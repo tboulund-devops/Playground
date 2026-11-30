@@ -1,7 +1,7 @@
 name: Demo Pipeline
 
 on:
-	push:
+  push:
 	  branches:
 		- main
 	workflow_dispatch:
