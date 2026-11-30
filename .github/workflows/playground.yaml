@@ -2,15 +2,15 @@ name: Demo Pipeline
 
 on:
   push:
-	  branches:
-		- main
-	workflow_dispatch:
+    branches:
+    - main
+  workflow_dispatch:
 
 jobs:
-	demo-job:
-		runs-on: ubuntu-latest
-		steps:
-			- name: Check out repository
-			  run: git checkout ${{ github.ref_name }}
-			- name: Cat README file
-			  run: cat README.md
+  demo-job:
+  runs-on: ubuntu-latest
+  steps:
+    - name: Check out repository
+      run: git checkout ${{ github.ref_name }}
+    - name: Cat README file
+      run: cat README.md
