@@ -8,9 +8,9 @@ on:
 
 jobs:
   demo-job:
-  runs-on: ubuntu-latest
-  steps:
-    - name: Check out repository
-      run: git checkout ${{ github.ref_name }}
-    - name: Cat README file
-      run: cat README.md
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        run: git checkout ${{ github.ref_name }}
+      - name: Cat README file
+        run: cat README.md
