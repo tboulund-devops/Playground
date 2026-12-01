@@ -16,14 +16,24 @@ jobs:
       - name: Install dotnet
         uses: actions/setup-dotnet@v6
 
-      - name: Build dotnet
-        run: dotnet build
+      - name: Build and analyze
+        run: |
+          dotnet build \
+            --no-restore \
+            --no-incremental \
+            --configuration Release \
+            -p:CodeScanning=true
 
-      - name: Run static code analysis
-        id: static-analysis
-        uses: codacy/analysis-cli-action@v1
-
-      - uses: github/codeql-action/upload-sarif@v4
+      - name: Collect SARIF files
         if: always()
+        run: |
+          mkdir -p sarif-results
+          find . -path '*/obj/*' -name 'analysis.sarif' \
+            -exec cp --parents {} sarif-results/ \;
+
+      - name: Upload SARIF to GitHub
+        if: always()
+        uses: github/codeql-action/upload-sarif@v4
         with:
-          sarif_file: ${{ steps.static-analysis.outputs.report }}
+          sarif_file: sarif-results
+          category: dotnet-static-analysis

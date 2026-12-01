@@ -1,0 +1,5 @@
+<Project>
+  <PropertyGroup>
+    <ErrorLog>$(IntermediateOutputPath)analysis.sarif,version=2.1</ErrorLog>
+  </PropertyGroup>
+</Project>

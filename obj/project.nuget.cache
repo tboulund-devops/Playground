@@ -1,0 +1,10 @@
+{
+  "version": 2,
+  "dgSpecHash": "GPc1EULYhRo=",
+  "success": true,
+  "projectFilePath": "/Users/thomasboulundmenghansen/DevOpsPlayground/Playground/Playground.csproj",
+  "expectedPackageFiles": [
+    "/Users/thomasboulundmenghansen/.nuget/packages/sonaranalyzer.csharp/10.36.0.15337/sonaranalyzer.csharp.10.36.0.15337.nupkg.sha512"
+  ],
+  "logs": []
+}
