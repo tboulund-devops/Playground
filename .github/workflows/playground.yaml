@@ -11,11 +11,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
-        run: |
-          git init
-          git remote add origin "${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}"
-          git fetch --depth=1 origin "$GITHUB_SHA"
-          git checkout --detach "$GITHUB_SHA"
+        uses: actions/checkout@v7
 
-      - name: Cat README file
-        run: cat README.md
+      - name: Install dotnet
+        uses: actions/setup-dotnet@v6
+
+      - name: Build dotnet
+        run: dotnet build
