@@ -20,9 +20,10 @@ jobs:
         run: dotnet build
 
       - name: Run static code analysis
+        id: static-analysis
         uses: codacy/analysis-cli-action@v1
 
       - uses: github/codeql-action/upload-sarif@v4
         if: always()
         with:
-          sarif_file: ${{ steps.codacy.outputs.report }}
+          sarif_file: ${{ steps.static-analysis.outputs.report }}
