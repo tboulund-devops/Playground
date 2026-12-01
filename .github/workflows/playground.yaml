@@ -13,7 +13,7 @@ jobs:
       - name: Check out repository
         run: |
           git init
-          git remote add origin "${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}.git"
+          git remote add origin "${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}"
           git fetch --depth=1 origin "$GITHUB_SHA"
           git checkout --detach "$GITHUB_SHA"
 
