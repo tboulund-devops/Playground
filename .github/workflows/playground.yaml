@@ -19,7 +19,6 @@ jobs:
       - name: Build and analyze
         run: |
           dotnet build \
-            --no-restore \
             --no-incremental \
             --configuration Release \
             -p:CodeScanning=true
